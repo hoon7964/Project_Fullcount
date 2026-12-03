@@ -1,0 +1,149 @@
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  height: 64px;
+}
+
+/* 로고: 야구공 그림 + '풀카운트' */
+.site-header__logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--board);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.site-header__logo svg {
+  flex-shrink: 0;
+  color: var(--board);
+}
+
+.site-header__nav {
+  display: flex;
+  gap: 28px;
+}
+
+.site-header__nav a {
+  position: relative;
+  padding: 20px 0;
+  color: var(--muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.site-header__nav a:hover {
+  color: var(--ink);
+}
+
+.site-header__nav a.is-active {
+  color: var(--ink);
+}
+
+.site-header__nav a.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--board);
+}
+
+.site-header__right {
+  margin-left: auto;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  min-width: 0;
+}
+
+.site-header__search {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+/* 로그인 / 로그아웃 */
+.site-header__auth {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  font-size: 0.875rem;
+}
+
+.site-header__auth a,
+.site-header__auth button {
+  padding: 6px 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.site-header__auth a:hover,
+.site-header__auth button:hover {
+  border-color: var(--board);
+}
+
+.site-header__user {
+  color: var(--muted);
+}
+
+.site-header__role {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--board);
+  color: var(--chalk);
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  /* .container 의 모바일 padding(0 16px)이 위쪽 여백을 0으로 덮어쓰지 않도록 선택자를 한 단계 구체적으로 쓴다 */
+  .site-header .site-header__inner {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 0 24px;
+    padding-top: 16px;
+  }
+
+  .site-header__nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    gap: 22px;
+  }
+
+  .site-header__nav a {
+    padding: 12px 0;
+  }
+
+  .site-header__search {
+    flex: 1;
+  }
+
+  .site-header__right {
+    gap: 10px;
+  }
+
+  .site-header__user {
+    display: none;
+  }
+}
